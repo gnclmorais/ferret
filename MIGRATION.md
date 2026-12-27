@@ -4,30 +4,33 @@ Last updated: 2026-12-27. This note is for picking the work up again later.
 
 ## Goal
 
-Replace the Rails app on Fly (https://maps.marionmiclet.com) with a **read-only static site**,
-released through GitHub and published on **GitHub Pages**.
+Replace the Rails app on Fly with a **read-only static site**, released through GitHub and published
+on **GitHub Pages**.
+
+**Status: live since 2026-12-27** at https://maps.marionmiclet.com. The Rails app is still running on
+Fly as a fallback, but no longer gets the site's traffic. What's left is under "Next steps".
 
 Decisions already made:
 
-- **No editor, no sign-in, no admin.** From launch the site is read-only.
+- **No editor, no sign-in, no admin.** The site is read-only.
 - **The code is public; the content source files stay in S3.** The JSON and original covers live under
   `content/` in the private bucket. GitHub Actions downloads them at build time, using a read-only role
   that only `master` can assume. What the site publishes is still public. The owner has confirmed the
   rights are fine.
-- **The first version matches the current look and behaviour.** Redesigns can come later.
-- **Launch without analytics.** Cloudflare Web Analytics can be a small follow-up PR.
+- **The first version matches the old look and behaviour.** Redesigns can come later.
+- **Launched without analytics.** Cloudflare Web Analytics can be a small follow-up PR.
 
 ## Where things are
 
 | What | Path |
 |---|---|
-| This worktree (branch `rewrite-to-static`, from `master` at `169ff42`) | `~/Development/gnclmorais/ferret/rewrite-to-static` |
-| The new site (Astro) | `site/` in this worktree |
+| Worktree used for this work (start new branches from `origin/master`) | `~/Development/gnclmorais/ferret/rewrite-to-static` |
+| The new site (Astro) | `site/` |
 | Deploy workflow | `.github/workflows/pages.yml` |
 | Real content used by the deploy | `content/` in the private S3 bucket `mapped-out-tv` (`eu-west-2`) |
 | Local copy of the real content (ignored by Git) | `site/.local-content/` |
 | Made-up test content (committed with the site) | `site/fixtures/content/` |
-| Snapshot of the live site (pages, data, 22 cover images) | `~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/` |
+| Snapshot of the old site (pages, data, 22 cover images) | `~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/` |
 | Script that made the snapshot | `~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/tools/snapshot.py` |
 | Script that turned the snapshot into the site's content | `~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/tools/import-snapshot.mjs` |
 
@@ -68,52 +71,61 @@ Other settings: `CONTENT_DIR` (defaults to `fixtures/content`), `BASE_PATH` (e.g
 
 ## What's built
 
-Astro 7 static site, Bulma 0.7.5 (same as the live site), Font Awesome icons as inline SVG.
+Astro 7 static site, Bulma 0.7.5 (same as the old site), Font Awesome icons as inline SVG.
 
 - Pages: home (books), book pages, `/maps`, map pages, About, Privacy, Terms, 404, `sitemap.xml`,
-  `robots.txt`. URLs are the same as today (`/maps/6`, `/books/1`, …).
+  `robots.txt`. URLs are the same as on the old site (`/maps/6`, `/books/1`, …).
 - Map page: list built into the HTML, tag filters, Google map with numbered markers, info cards,
   list ↔ map linking, zoom reset, "Where am I?".
 - Covers converted to responsive WebP at build time (9.1 MB → 2.4 MB).
 - Content is validated at build time (each book's maps must exist; a map belongs to at most one book).
 
 Verified: builds with test and real content, 0 type errors, `/ferret` base path works, the main pages
-match the live site. In headless Chrome with the real key: markers, info cards, list/map linking, tag
+match the old site. In headless Chrome with the real key: markers, info cards, list/map linking, tag
 filters, zoom reset and "Where am I?" on desktop, and the map on a phone-sized screen. The places list is
 hidden on phones, as on the old site.
 
-**Not verified yet:** the AWS login, S3 download and publishing (they only run on `master`), and that
-GitHub Pages serves both `/maps` and `/maps/` (the build writes a copy of each page for the second).
+Verified on the live domain (2026-12-27): all 28 pages, 716 pins and 57 internal links and assets; the
+map and its info cards at desktop and phone sizes; HTTP → HTTPS; URLs with and without a trailing `/`;
+and the redirect from `gnclmorais.github.io/ferret`.
+
+**Not verified yet:** "Where am I?" on a real phone.
 
 Don't run a build while a dev server is open: its map pages fail until it's restarted.
 
-Small changes from the live site: "Privacy Police" → "Privacy Policy"; no sign-in link.
+Small changes from the old site: "Privacy Police" → "Privacy Policy"; no sign-in link; no newsletter
+link (TinyLetter shut down); the About page says the books are out.
 
-## Plan / next steps
+## Changing content
 
-1. **Open a PR** for `rewrite-to-static`.
-2. **Turn on GitHub Pages** with GitHub Actions as the source.
-3. **Merge**, which publishes the preview at `gnclmorais.github.io/ferret`. Check it there.
-4. **Changing content later**: upload to `content/` in S3, then run the "Static site" workflow by hand.
-5. **After launch**: remove `localhost` from the Google Maps key's allowed websites.
-6. **Content tidy-up** (done): the newsletter link is gone (TinyLetter shut down) and the About page says
-   the books are out. The privacy policy and Twitter links stay as they are.
-7. **Optional: private database backup** from `mapped-out-tv-db`, kept *out of the repo* (it has
-   personal data), only to check for unpublished maps.
-8. **Switch the domain**, in this order (the live site sends two-year HSTS, so expect a short outage
-   until the Pages certificate is issued):
-   1. Verify `marionmiclet.com` in the GitHub account's Pages settings, so nobody else can claim it.
-   2. Set `maps.marionmiclet.com` as the custom domain in the repo's Pages settings.
-   3. In Cloudflare, replace the A/AAAA records with a DNS-only CNAME to `gnclmorais.github.io`.
-   4. Run the "Static site" workflow by hand. Until then, styles and links still point at `/ferret`.
-   5. Once the certificate is ready, enforce HTTPS and run the workflow again, so canonical URLs use
-      `https://`.
-   - Rollback: A `66.241.124.94`, AAAA `2a09:8280:1::6:d242`.
-9. **Retire Rails and Fly** (only after the new site has been live a while): tag `rails-final`,
+Upload to `content/` in S3, then run the "Static site" workflow by hand from GitHub's Actions tab.
+Changes to `site/` on `master` are published automatically.
+
+## Next steps
+
+1. **Google Maps key**: remove `localhost` from its allowed websites. Use a separate key for local work.
+2. **Optional: private database backup** from `mapped-out-tv-db`, kept *out of the repo* (it has
+   personal data), only to check for unpublished maps. Do this before deleting anything on Fly.
+3. **Retire Rails and Fly** (only after the new site has been live for a few weeks): tag `rails-final`,
    remove the Rails code, then delete the Fly apps `mapped-out-tv` and `mapped-out-tv-db`. **Keep the
-   S3 bucket**: the new site's content is in `content/`. Only the old Rails images can go. Each deletion needs an explicit go-ahead.
-10. **Later, optional**: Cloudflare Web Analytics; move markers to `AdvancedMarkerElement` (needs a
-    Map ID).
+   S3 bucket**: the new site's content is in `content/`. Only the old Rails images can go. Each deletion
+   needs an explicit go-ahead.
+4. **Later, optional**: Cloudflare Web Analytics; move markers to `AdvancedMarkerElement` (needs a
+   Map ID).
+
+## Domain and deploy settings
+
+- `marionmiclet.com` is verified in the GitHub account's Pages settings, so nobody else can claim it.
+  Keep its TXT record in Cloudflare.
+- `maps.marionmiclet.com` is a DNS-only CNAME to `gnclmorais.github.io`. It's the custom domain in the
+  repo's Pages settings, with HTTPS enforced. GitHub issues the certificate (first one expires
+  2027-03-27) and should renew it automatically.
+- If a certificate gets stuck, remove the custom domain in the Pages settings and add it back. That
+  fixed it at launch: the domain had been set before the DNS pointed to GitHub, and no certificate had
+  been requested an hour later.
+- Rollback while Fly is still running: replace the CNAME with DNS-only A `66.241.124.94` and AAAA
+  `2a09:8280:1::6:d242`. Browsers may insist on HTTPS (the old site sent two-year HSTS), so check that
+  Fly's certificate is still valid first.
 
 Deploy settings in GitHub: variables `AWS_ROLE_ARN` and `PUBLIC_GOOGLE_MAPS_API_KEY`, and the secret
 `CONTENT_ARTIFACT_KEY`. The secret is a random value that encrypts the content while it passes between
