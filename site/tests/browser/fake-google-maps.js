@@ -23,13 +23,16 @@
       window.mapMaxZoom = this.maxZoom;
     }
     fitBounds(bounds) {
-      record('fitBounds', bounds.points.length);
+      record('fitBounds', { points: [...bounds.points], maxZoom: this.maxZoom });
       // Like the real map: 'idle' only fires if the view changes.
       const view = JSON.stringify(bounds.points);
       if (view === this.view) return;
       this.view = view;
-      this.bounds = bounds;
-      setTimeout(() => this.listeners.splice(0).forEach((listener) => listener()));
+      // Also like the real map: there are no bounds until it has first been drawn.
+      setTimeout(() => {
+        this.bounds = bounds;
+        this.listeners.splice(0).forEach((listener) => listener());
+      });
     }
     getBounds() {
       return this.bounds;
@@ -46,6 +49,7 @@
     constructor(options) {
       this.position = options.position;
       if (!options.title) return;
+      record('marker', options.position);
       this.button = document.createElement('button');
       this.button.title = options.title;
       this.button.textContent = options.label.text;

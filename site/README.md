@@ -24,7 +24,7 @@ GitHub runs these on every pull request that changes the site, and before each d
 
 | Command | What it checks |
 |---|---|
-| `npm run test:site` | The built site in `dist/`: every page, pin, cover and internal link. Build first |
+| `npm run test:site` | The built site in `dist/`: every page, list, pin, cover and internal link. Build first |
 | `npm run test:content` | Mistakes in the content stop the build |
 | `npm run test:browser` | The map page in Chrome: markers, info cards, tag filters, "Reset zoom", "Where am I?" |
 | `npm run test:site:real` | The same as `test:site`, after `build:real`. The deploy runs it on the real content |

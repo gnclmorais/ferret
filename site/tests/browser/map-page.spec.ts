@@ -7,6 +7,9 @@ type MapCall = { name: string; value: unknown };
 const GOOGLE_MAPS = 'https://maps.googleapis.com/**';
 const { pins }: { pins: Pin[] } = JSON.parse(readFileSync('fixtures/content/maps/6.json', 'utf8'));
 
+const positions = pins.map(({ lat, lng }) => ({ lat, lng }));
+const fitsAllPlaces = { points: positions, maxZoom: 15 };
+
 const mapCalls = (page: Page, name: string) =>
   page.evaluate(
     (wanted) => (window as unknown as { mapCalls: MapCall[] }).mapCalls.filter((c) => c.name === wanted).map((c) => c.value),
@@ -26,7 +29,8 @@ test('shows a numbered marker for each place and fits them all', async ({ page }
   await page.goto('/maps/6');
   await expect(markers(page)).toHaveText(pins.map((_, index) => String(index + 1)));
   await expect(places(page)).toHaveCount(pins.length);
-  expect(await mapCalls(page, 'fitBounds')).toEqual([pins.length]);
+  expect(await mapCalls(page, 'marker')).toEqual(positions);
+  expect(await mapCalls(page, 'fitBounds')).toEqual([fitsAllPlaces]);
 });
 
 test('clicking a marker opens its card and highlights it in the list', async ({ page }) => {
@@ -43,7 +47,8 @@ test('clicking a marker opens its card and highlights it in the list', async ({ 
   await markers(page).nth(0).click();
   await expect(card).toHaveCount(1);
   await expect(card).toContainText(pins[0].name);
-  await expect(places(page).nth(6)).not.toHaveClass(/\bfocus\b/);
+  // Quicker than the 3 seconds after which the highlight goes away by itself.
+  await expect(places(page).nth(6)).not.toHaveClass(/\bfocus\b/, { timeout: 1000 });
 });
 
 test('clicking a place in the list moves the map to it', async ({ page }) => {
@@ -80,8 +85,7 @@ test('"Reset zoom" fits all the places and leaves zooming in possible', async ({
   await expect.poll(() => maxZoom(page)).toBeNull();
 
   await page.getByRole('button', { name: 'Reset zoom' }).click();
-  expect(await mapCalls(page, 'fitBounds')).toEqual([pins.length, pins.length]);
-  expect(await maxZoom(page)).toBe(15);
+  expect(await mapCalls(page, 'fitBounds')).toEqual([fitsAllPlaces, fitsAllPlaces]);
   await expect.poll(() => maxZoom(page)).toBeNull();
 });
 
@@ -97,6 +101,9 @@ test('"Where am I?" shows the visitor on the map', async ({ page, context }) => 
   await expect.poll(() => mapCalls(page, 'locationDot')).toEqual([{ lat: latitude, lng: longitude }]);
   expect(await mapCalls(page, 'accuracy')).toEqual([25]);
   expect(await mapCalls(page, 'setCenter')).toEqual([{ lat: latitude, lng: longitude }]);
+  // It also zooms to the accuracy circle, after the first fit to all the places.
+  const fits = (await mapCalls(page, 'fitBounds')) as { points: unknown }[];
+  expect(fits.map((fit) => fit.points)).toEqual([positions, [{ lat: latitude, lng: longitude }]]);
 });
 
 test('"Where am I?" explains when the location is blocked', async ({ page, context }) => {

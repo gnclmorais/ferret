@@ -15,7 +15,7 @@ const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const books = readJson(path.join(content, 'books.json'));
 const maps = Object.fromEntries(
   readdirSync(path.join(content, 'maps'))
-    .filter((file) => file.endsWith('.json'))
+    .filter((file) => file.endsWith('.json') && !file.startsWith('.'))
     .map((file) => [path.basename(file, '.json'), readJson(path.join(content, 'maps', file))]),
 );
 const paths = [
@@ -77,18 +77,37 @@ test('each map page has all its pins, in order', () => {
   }
 });
 
-test('each book page links to its maps, in order', () => {
-  for (const book of books) {
-    const links = [...page(`/books/${book.id}`).matchAll(/href="([^"]*\/maps\/\d+)"/g)].map((match) => match[1]);
-    assert.deepEqual(links, book.maps.map((id) => `${base}/maps/${id}`), `book ${book.id}`);
-  }
+test('the lists of books and maps are complete, in order', () => {
+  const cards = (sitePath) =>
+    [...page(sitePath).matchAll(/<a href="([^"]*\/(?:books|maps)\/\d+)">.*?<p class="title[^"]*">(.*?)<\/p>/gs)].map(
+      ([, link, name]) => ({ link, name: decode(name).trim() }),
+    );
+  const mapCards = (ids) => ids.map((id) => ({ link: `${base}/maps/${id}`, name: maps[id].name.trim() }));
+  const byId = (a, b) => Number(a) - Number(b);
+
+  const sortedBooks = [...books].sort((a, b) => byId(a.id, b.id));
+  const bookCards = sortedBooks.map((book) => ({ link: `${base}/books/${book.id}`, name: book.name.trim() }));
+  assert.deepEqual(cards('/'), bookCards, 'home page');
+  assert.deepEqual(cards('/books'), bookCards, '/books');
+
+  for (const book of books) assert.deepEqual(cards(`/books/${book.id}`), mapCards(book.maps), `book ${book.id}`);
+
+  const inBooks = sortedBooks.flatMap((book) => book.maps);
+  const others = Object.keys(maps).filter((id) => !inBooks.includes(id)).sort(byId);
+  assert.deepEqual(cards('/maps'), mapCards([...inBooks, ...others]), '/maps');
+});
+
+test('each book and map page has its name as the heading', () => {
+  const heading = (sitePath) => decode(page(sitePath).match(/<h1[^>]*>(.*?)<\/h1>/s)[1]).trim();
+  for (const book of books) assert.equal(heading(`/books/${book.id}`), book.name.trim());
+  for (const [id, map] of Object.entries(maps)) assert.equal(heading(`/maps/${id}`), map.name.trim());
 });
 
 test('covers are shown', () => {
   for (const [id, map] of Object.entries(maps)) {
     if (map.cover) assert.match(decode(page(`/maps/${id}`)), /url\("[^"]+\.webp"\)/, `map ${id} has no cover`);
   }
-  const images = [...page('/').matchAll(/<img[^>]+src="([^"]+\.webp)"/g)];
+  const images = [...page('/').matchAll(/<div class="card-image">.*?<img[^>]+src="[^"]+"/gs)];
   assert.equal(images.length, books.filter((book) => book.cover).length, 'home page book covers');
 });
 
