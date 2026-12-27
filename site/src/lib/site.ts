@@ -11,7 +11,6 @@ export const SITE = {
     facebook: 'https://facebook.com/bingewatchingcollection',
     instagram: 'https://instagram.com/marion_en_vo',
     twitter: 'https://twitter.com/marion_en_vo',
-    newsletter: 'https://tinyletter.com/bingewatchingcollection',
   },
 } as const;
 
