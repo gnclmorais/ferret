@@ -1,5 +1,6 @@
 # build output
 dist/
+.test-dist/
 # generated types
 .astro/
 
@@ -25,3 +26,7 @@ pnpm-debug.log*
 
 # Real content: kept in S3 and downloaded by the deploy workflow.
 .local-content/
+
+# Playwright
+test-results/
+playwright-report/
