@@ -1,47 +1,12 @@
-# README
+# Maps & Rec
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+The website for the _Maps & Rec_ books, live at https://maps.marionmiclet.com.
 
-Things you may want to cover:
+It's a read-only static site built with [Astro](https://astro.build) and published on GitHub Pages.
 
-* Ruby version
+- [`site/`](site/README.md): the site, and how to run it
+- [`.github/workflows/pages.yml`](.github/workflows/pages.yml): tests, builds and publishes it
+- [`MIGRATION.md`](MIGRATION.md): how it's set up, how to change the content, and what's left to do
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
-
-## Project tree
-- Home
-- Maps
-  - Index --> list of public maps (show only)
-  - New map --> if authenticated
-  - Your maps --> if authenticated
-
-## Authentication code
-```
-  <% if signed_in? %>
-    Signed in as: <%= current_user.email %>
-    <%= button_to 'Sign out', sign_out_path, method: :delete %>
-  <% else %>
-    <%= link_to 'Sign in', sign_in_path %>
-  <% end %>
-
-  <div id="flash">
-    <% flash.each do |key, value| %>
-      <div class="flash <%= key %>"><%= value %></div>
-    <% end %>
-  </div>
-```
+It replaced a Rails app in December 2026. That code is kept under the
+[`rails-final`](https://github.com/gnclmorais/ferret/tree/rails-final) tag.
