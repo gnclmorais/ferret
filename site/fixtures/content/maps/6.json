@@ -1,0 +1,91 @@
+{
+  "name": "1. Sample map with a cover",
+  "description": "Made-up test data",
+  "cover": "../covers/map-6.png",
+  "pins": [
+    {
+      "name": "Sample place 1",
+      "address": "10 Example Street, Test City",
+      "lat": 40.755244,
+      "lng": -73.968388,
+      "googlePlaceId": "fixture-ny-1-1",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 2",
+      "address": "11 Example Street, Test City",
+      "lat": 40.757279,
+      "lng": -74.006646,
+      "googlePlaceId": "fixture-ny-1-2",
+      "tags": [
+        "sample-tag-b"
+      ]
+    },
+    {
+      "name": "Sample place 3",
+      "address": "12 Example Street, Test City",
+      "lat": 40.734234,
+      "lng": -74.0296,
+      "googlePlaceId": "fixture-ny-1-3",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 4",
+      "address": "13 Example Street, Test City",
+      "lat": 40.707296,
+      "lng": -74.016146,
+      "googlePlaceId": "fixture-ny-1-4",
+      "tags": [
+        "sample-tag-b"
+      ]
+    },
+    {
+      "name": "Sample place 5",
+      "address": "14 Example Street, Test City",
+      "lat": 40.701232,
+      "lng": -73.978654,
+      "googlePlaceId": "fixture-ny-1-5",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 6",
+      "address": "15 Example Street, Test City",
+      "lat": 40.721618,
+      "lng": -73.951593,
+      "googlePlaceId": "fixture-ny-1-6",
+      "tags": [
+        "sample-tag-b"
+      ]
+    },
+    {
+      "name": "Sample place 7",
+      "address": "16 Example Street, Test City",
+      "lat": 40.74971,
+      "lng": -73.959844,
+      "googlePlaceId": "fixture-ny-1-7",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 8",
+      "address": "17 Example Street, Test City",
+      "lat": 40.759681,
+      "lng": -73.99582,
+      "googlePlaceId": "fixture-ny-1-8",
+      "tags": [
+        "sample-tag-b"
+      ]
+    }
+  ]
+}

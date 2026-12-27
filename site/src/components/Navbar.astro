@@ -1,0 +1,28 @@
+---
+import { faHome } from '@fortawesome/free-solid-svg-icons';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { url } from '../lib/site';
+
+interface Props {
+  fullscreen?: boolean;
+}
+---
+
+<nav aria-label="main navigation" class="navbar navbar-main is-primary">
+  <div class:list={['container', { 'is-fluid': Astro.props.fullscreen }]}>
+    <div class="navbar-brand">
+      <a class="navbar-item" title="Home" aria-label="Home" href={url('/')}>
+        <span class="icon"><Icon icon={faHome} /></span>
+      </a>
+      <a class="navbar-item has-text-info" href={url('/about')}>About the Binge Watching collection</a>
+    </div>
+    <div class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <SocialLinks class="is-size-4 has-text-white" />
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

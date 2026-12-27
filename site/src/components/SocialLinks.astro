@@ -1,0 +1,25 @@
+---
+import { faFacebookSquare, faInstagram, faTwitterSquare } from '@fortawesome/free-brands-svg-icons';
+import { faEnvelopeSquare } from '@fortawesome/free-solid-svg-icons';
+import Icon from './Icon.astro';
+import { SITE } from '../lib/site';
+
+interface Props {
+  class?: string;
+}
+
+const links = [
+  { title: 'Facebook', href: SITE.social.facebook, icon: faFacebookSquare },
+  { title: 'Instagram', href: SITE.social.instagram, icon: faInstagram },
+  { title: 'Twitter', href: SITE.social.twitter, icon: faTwitterSquare },
+  { title: 'Newsletter', href: SITE.social.newsletter, icon: faEnvelopeSquare },
+];
+---
+
+{
+  links.map(({ title, href, icon }) => (
+    <a title={title} aria-label={title} class:list={['social-icon', Astro.props.class]} href={href}>
+      <Icon icon={icon} />
+    </a>
+  ))
+}

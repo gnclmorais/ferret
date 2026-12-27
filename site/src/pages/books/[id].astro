@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from 'astro';
+import MapCard from '../../components/MapCard.astro';
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../lib/site';
+
+export const getStaticPaths = (async () => {
+  const { books, mapsOfBook } = await loadContent();
+  return books.map((book) => ({ params: { id: book.id }, props: { book, maps: mapsOfBook(book) } }));
+}) satisfies GetStaticPaths;
+
+const { book, maps } = Astro.props;
+---
+
+<Base title={book.data.name}>
+  <section class="hero is-primary">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">{book.data.name}</h1>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="columns is-multiline">
+        {
+          maps.map((map) => (
+            <div class="column is-half">
+              <MapCard map={map} />
+            </div>
+          ))
+        }
+        {maps.length === 0 && <div class="column">No maps available yet</div>}
+      </div>
+    </div>
+  </section>
+</Base>

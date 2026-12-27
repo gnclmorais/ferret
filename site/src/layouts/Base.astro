@@ -1,0 +1,58 @@
+---
+import '../styles/main.scss';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+import { SITE, absoluteUrl, url } from '../lib/site';
+
+interface Props {
+  /** Page title; the browser tab shows "Maps & Rec | <title>". */
+  title?: string;
+  /** Full-height layout used by the map page. */
+  fullscreen?: boolean;
+  /** Canonical path, when this page repeats another one. */
+  canonicalPath?: string;
+}
+
+const { title = SITE.defaultTitle, fullscreen = false, canonicalPath } = Astro.props;
+const fullTitle = `${SITE.name} | ${title}`;
+const image = absoluteUrl('/cover.jpg');
+// Built pages have file paths: /index.html is the home page, /maps/6.html is /maps/6.
+const canonical = canonicalPath
+  ? absoluteUrl(canonicalPath)
+  : new URL(Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, ''), Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={SITE.description} />
+    <meta name="keywords" content={SITE.keywords} />
+    <link rel="canonical" href={canonical} />
+    <link rel="image_src" href={image} />
+    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:description" content={SITE.description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/apple-touch-icon.png')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={url('/favicon-16x16.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+    <link rel="mask-icon" href={url('/safari-pinned-tab.svg')} color="#5bbad5" />
+    <meta name="msapplication-TileColor" content="#ffc40d" />
+    <meta name="msapplication-config" content={url('/browserconfig.xml')} />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <div class:list={['fold', { 'fold--fullscreen': fullscreen }]}>
+      <Navbar fullscreen={fullscreen} />
+      <div class="fold-content">
+        <slot />
+      </div>
+    </div>
+    <Footer />
+  </body>
+</html>

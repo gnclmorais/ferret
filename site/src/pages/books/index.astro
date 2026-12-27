@@ -1,0 +1,9 @@
+---
+// The old site showed the same book list at / and /books.
+import BookList from '../../components/BookList.astro';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base canonicalPath="/">
+  <BookList />
+</Base>

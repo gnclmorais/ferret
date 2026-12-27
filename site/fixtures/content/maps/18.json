@@ -1,0 +1,70 @@
+{
+  "name": "1. Sample map in another city",
+  "description": "",
+  "cover": "../covers/map-18.png",
+  "pins": [
+    {
+      "name": "Sample place 1",
+      "address": "10 Example Street, Test City",
+      "lat": 51.514234,
+      "lng": -0.1596,
+      "googlePlaceId": "fixture-ldn-3-1",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 2",
+      "address": "11 Example Street, Test City",
+      "lat": 51.487296,
+      "lng": -0.146146,
+      "googlePlaceId": "fixture-ldn-3-2",
+      "tags": [
+        "sample-tag-b"
+      ]
+    },
+    {
+      "name": "Sample place 3",
+      "address": "12 Example Street, Test City",
+      "lat": 51.481232,
+      "lng": -0.108654,
+      "googlePlaceId": "fixture-ldn-3-3",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 4",
+      "address": "13 Example Street, Test City",
+      "lat": 51.501618,
+      "lng": -0.081593,
+      "googlePlaceId": "fixture-ldn-3-4",
+      "tags": [
+        "sample-tag-b"
+      ]
+    },
+    {
+      "name": "Sample place 5",
+      "address": "14 Example Street, Test City",
+      "lat": 51.52971,
+      "lng": -0.089844,
+      "googlePlaceId": "fixture-ldn-3-5",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 6",
+      "address": "15 Example Street, Test City",
+      "lat": 51.539681,
+      "lng": -0.12582,
+      "googlePlaceId": "fixture-ldn-3-6",
+      "tags": [
+        "sample-tag-b"
+      ]
+    }
+  ]
+}

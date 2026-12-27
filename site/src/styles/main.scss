@@ -1,0 +1,280 @@
+// Ported from the Rails app's app/stylesheets and the Vue components'
+// styles, to keep the same look. Bulma 0.7.5 matches the live site.
+
+// Bulma customisation (was overrides/bulma.scss)
+@import "bulma/sass/utilities/initial-variables";
+@import "bulma/sass/utilities/functions";
+
+$purple: #57068c;
+$purple-invert: #fff;
+
+$primary: $purple;
+$primary-invert: $purple-invert;
+
+$info: #4CE0D2;
+$link: #4CE0D2;
+
+@import "bulma/sass/utilities/derived-variables";
+
+$breadcrumb-item-color: white;
+$breadcrumb-item-hover-color: whitesmoke;
+$breadcrumb-item-active-color: $info;
+
+@import "bulma/bulma";
+
+// Font Awesome SVG icons (the parts of fontawesome-svg-core's CSS we use)
+.svg-inline--fa {
+  display: inline-block;
+  font-size: inherit;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+
+.svg-inline--fa.fa-w-14 { width: 0.875em; }
+.svg-inline--fa.fa-w-16 { width: 1em; }
+.svg-inline--fa.fa-w-18 { width: 1.125em; }
+.svg-inline--fa.fa-w-20 { width: 1.25em; }
+.svg-inline--fa.fa-w-24 { width: 1.5em; }
+.svg-inline--fa.fa-w-28 { width: 1.75em; }
+
+// Card (was overrides/card.scss)
+.card--hover {
+  transition: box-shadow 0.3s cubic-bezier(.25,.8,.25,1), border 0.1s linear;
+
+  &:hover {
+    box-shadow: 0 10px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+  }
+}
+
+.card--equal-height {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .card-footer {
+    margin-top: auto;
+  }
+}
+
+.card__title {
+  .card:hover & {
+    text-decoration: underline;
+  }
+}
+
+// General (was general.scss)
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#places-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.card + .card {
+  margin-top: 30px;
+}
+
+.navbar-main {
+  z-index: 1000;
+}
+
+.ul {
+  list-style-type: square;
+  padding-left: 20px;
+
+  & + .p,
+  & + .ul {
+    margin-top: 10px;
+  }
+}
+
+.p {
+  & + .p,
+  & + .ul {
+    margin-top: 10px;
+  }
+}
+
+// Structure (was structure.scss)
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-content: stretch;
+}
+
+.fold {
+  min-height: 100vh;
+}
+
+.fold--fullscreen {
+  height: 100vh;
+  display: flex;
+  flex-basis: 100vh;
+  flex-grow: 1;
+  flex-direction: column;
+  overflow: scroll;
+
+  .fold-content {
+    height: 0; // triggers the overflow
+  }
+}
+
+.navbar {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+.fold-content {
+  flex-grow: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  min-height: 0; // triggers the overflow
+}
+
+.footer {
+  flex-grow: 0;
+  overflow: scroll;
+}
+
+// Utilities (was utils.scss)
+.u-fullheight {
+  height: 100%;
+}
+
+.u-underline-on-hover {
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Icons (was icons.scss)
+.social-icon {
+  & + & {
+    margin-left: 10px;
+  }
+}
+
+// Map page (was pages/maps.scss and column_panels.scss)
+.map__left-column {
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+  box-shadow: -7px 0px 6px 6px #777;
+}
+
+.map-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.column__panel {
+  padding: 20px;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid lightgrey;
+  }
+}
+
+.column__panel--stay {
+  flex-grow: 0;
+  flex-shrink: 1;
+}
+
+.column__panel--grow {
+  flex-grow: 1;
+  overflow: auto;
+  height: 0; // triggers overflow
+}
+
+// Google map and its buttons (was map.vue)
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  background-color: lightblue;
+}
+
+.map-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.button--reset-zoom,
+.button--where-am-i {
+  position: absolute;
+  z-index: 1;
+  right: 10px;
+}
+
+.button--reset-zoom { top: 10px; }
+.button--where-am-i { top: 55px; }
+
+.map-toast {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 120px);
+}
+
+// Places list (was places-list.vue and places-list-item.vue)
+.list-wrapper {
+  overflow: auto;
+}
+
+.places-list .item {
+  position: relative;
+  margin: 0 !important; // Override .media rules
+  padding: 20px;
+  cursor: pointer;
+
+  &::before {
+    content: attr(data-index);
+    color: white;
+    // The old Vue component re-imported Bulma with its default colours.
+    background: #209cee;
+    margin-right: 5px;
+    border-radius: 50%;
+    min-width: 25px;
+    height: 25px;
+    text-align: center;
+  }
+}
+
+.places-list .item.even {
+  background: $white-ter;
+}
+
+@keyframes highlight {
+  0% { background-color: hsl(48, 100%, 67%); }
+  100% { background-color: hsl(0, 0%, 100%); }
+}
+
+.places-list .item.focus {
+  animation: highlight 3s ease-in;
+}
+
+.media-content--max-width {
+  max-width: 100%;
+}
+
+.level-left--wrap {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+// Bulma's display rules (e.g. .media) would otherwise override [hidden].
+[hidden] {
+  display: none !important;
+}
