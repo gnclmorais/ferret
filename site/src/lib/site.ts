@@ -37,7 +37,13 @@ export async function loadContent() {
   const maps = (await getCollection('maps')).sort(byNumericId);
   // Astro only logs an error when books.json is invalid, which would publish an empty site.
   if (books.length === 0 || maps.length === 0) {
-    throw new Error('No books or maps loaded. Check that books.json is valid JSON and that the maps folder has files.');
+    throw new Error('No books or maps loaded. See any error logged above, and check that books.json is valid and that the maps folder has files.');
+  }
+  for (const map of maps) {
+    // Every file in the maps folder becomes a public page, so catch stray copies.
+    if (!/^\d+$/.test(map.id)) {
+      throw new Error(`Unexpected file in the maps folder: "${map.id}". Map files are named like 6.json.`);
+    }
   }
   const mapById = new Map(maps.map((m) => [m.id, m]));
   const bookByMapId = new Map<string, Book>();

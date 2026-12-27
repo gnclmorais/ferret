@@ -74,6 +74,8 @@ async function renderMap(canvas: HTMLElement, pins: Pin[], items: HTMLLIElement[
     return marker;
   });
 
+  let liftTimer: number | undefined;
+  const liftZoomCap = () => map.setOptions({ maxZoom: null });
   const fitAll = () => {
     if (markers.length === 0) return;
     const bounds = new LatLngBounds();
@@ -81,7 +83,10 @@ async function renderMap(canvas: HTMLElement, pins: Pin[], items: HTMLLIElement[
     // Cap the zoom while fitting, then give people full control again.
     map.setOptions({ maxZoom: MAX_FIT_ZOOM });
     map.fitBounds(bounds);
-    google.maps.event.addListenerOnce(map, 'idle', () => map.setOptions({ maxZoom: null }));
+    google.maps.event.addListenerOnce(map, 'idle', liftZoomCap);
+    // Resetting a map that's already fitted doesn't move it, so 'idle' never fires.
+    window.clearTimeout(liftTimer);
+    if (map.getBounds()) liftTimer = window.setTimeout(liftZoomCap, 1000);
   };
 
   fitAll();

@@ -17,8 +17,10 @@ const { name, description, cover, pins } = map.data;
 let panelStyle: string | undefined;
 if (cover) {
   const image = await getImage({ src: cover, width: 900, format: 'webp' });
+  // Quoted, because file names can contain brackets.
+  const src = image.src.replace(/["\\]/g, encodeURIComponent);
   panelStyle = [
-    `background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), url(${image.src})`,
+    `background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), url("${src}")`,
     'background-size: cover',
     'background-position: center center',
   ].join(';');
