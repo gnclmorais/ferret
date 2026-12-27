@@ -15,8 +15,7 @@ Run these from `site/`, with Node 24 (see `.node-version`).
 | `npm run build` | Build to `dist/` with the test data |
 | `npm run check` | Type-check the project |
 | `npm run fixtures` | Regenerate the test data in `fixtures/content/` |
-| `npm run import:snapshot -- <folder>` | Import the real content from a live-site snapshot into `.local-content/` |
-| `npm run dev:real` / `npm run build:real` | The same as `dev` / `build`, using `.local-content/` |
+| `npm run dev:real` / `npm run build:real` | The same as `dev` / `build`, using a copy of the S3 `content/` folder in `.local-content/` |
 
 ## Content
 

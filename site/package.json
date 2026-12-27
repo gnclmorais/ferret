@@ -10,7 +10,6 @@
     "preview": "astro preview",
     "check": "astro check",
     "fixtures": "node scripts/make-fixtures.mjs",
-    "import:snapshot": "node scripts/import-snapshot.mjs",
     "dev:real": "CONTENT_DIR=.local-content astro dev",
     "build:real": "CONTENT_DIR=.local-content astro build",
     "astro": "astro"

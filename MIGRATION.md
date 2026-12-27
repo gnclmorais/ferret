@@ -29,6 +29,7 @@ Decisions already made:
 | Made-up test content (committed with the site) | `site/fixtures/content/` |
 | Snapshot of the live site (pages, data, 22 cover images) | `~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/` |
 | Script that made the snapshot | `~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/tools/snapshot.py` |
+| Script that turned the snapshot into the site's content | `~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/tools/import-snapshot.mjs` |
 
 Notes on the snapshot:
 
@@ -52,10 +53,11 @@ npm run build              # or build:real
 npm run check              # type checks
 ```
 
-If `.local-content/` is missing, recreate it from the snapshot:
+If `.local-content/` is missing, copy the `content/` folder from S3 into it. Or recreate the original
+import from the snapshot, without any later changes made in S3 (run from `site/`):
 
 ```sh
-npm run import:snapshot -- ~/Development/gnclmorais/ferret-live-snapshot-2026-12-03
+node ~/Development/gnclmorais/ferret-live-snapshot-2026-12-03/tools/import-snapshot.mjs ~/Development/gnclmorais/ferret-live-snapshot-2026-12-03
 ```
 
 To see the Google map locally, put `PUBLIC_GOOGLE_MAPS_API_KEY=...` in `site/.env` (ignored by
