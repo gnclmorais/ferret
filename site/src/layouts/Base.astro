@@ -9,12 +9,17 @@ interface Props {
   title?: string;
   /** Full-height layout used by the map page. */
   fullscreen?: boolean;
+  /** Canonical path, when this page repeats another one. */
+  canonicalPath?: string;
 }
 
-const { title = SITE.defaultTitle, fullscreen = false } = Astro.props;
+const { title = SITE.defaultTitle, fullscreen = false, canonicalPath } = Astro.props;
 const fullTitle = `${SITE.name} | ${title}`;
 const image = absoluteUrl('/cover.jpg');
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
+// Built pages have file paths: /index.html is the home page, /maps/6.html is /maps/6.
+const canonical = canonicalPath
+  ? absoluteUrl(canonicalPath)
+  : new URL(Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, ''), Astro.site).href;
 ---
 
 <!doctype html>

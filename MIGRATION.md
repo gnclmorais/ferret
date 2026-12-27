@@ -80,8 +80,8 @@ match the live site. In headless Chrome with the real key: markers, info cards, 
 filters, zoom reset and "Where am I?" on desktop, and the map on a phone-sized screen. The places list is
 hidden on phones, as on the old site.
 
-**Not verified yet:** the AWS login, S3 download and publishing (they only run on `master`), and how
-GitHub Pages handles `/maps` vs `/maps/`.
+**Not verified yet:** the AWS login, S3 download and publishing (they only run on `master`), and that
+GitHub Pages serves both `/maps` and `/maps/` (the build writes a copy of each page for the second).
 
 Don't run a build while a dev server is open: its map pages fail until it's restarted.
 
@@ -98,15 +98,24 @@ Small changes from the live site: "Privacy Police" → "Privacy Policy"; no sign
    TinyLetter link, decide on the Twitter links.
 7. **Optional: private database backup** from `mapped-out-tv-db`, kept *out of the repo* (it has
    personal data), only to check for unpublished maps.
-8. **Switch the domain**: in Cloudflare, replace the A/AAAA records with a DNS-only CNAME to
-   `gnclmorais.github.io`, set the custom domain in Pages settings, enable HTTPS. The live site sends
-   two-year HSTS, so expect a short outage until the Pages certificate is issued.
+8. **Switch the domain**, in this order (the live site sends two-year HSTS, so expect a short outage
+   until the Pages certificate is issued):
+   1. Verify `marionmiclet.com` in the GitHub account's Pages settings, so nobody else can claim it.
+   2. Set `maps.marionmiclet.com` as the custom domain in the repo's Pages settings.
+   3. In Cloudflare, replace the A/AAAA records with a DNS-only CNAME to `gnclmorais.github.io`.
+   4. Run the "Static site" workflow by hand. Until then, styles and links still point at `/ferret`.
+   5. Once the certificate is ready, enforce HTTPS and run the workflow again, so canonical URLs use
+      `https://`.
    - Rollback: A `66.241.124.94`, AAAA `2a09:8280:1::6:d242`.
 9. **Retire Rails and Fly** (only after the new site has been live a while): tag `rails-final`,
    remove the Rails code, then delete the Fly apps `mapped-out-tv` and `mapped-out-tv-db`. **Keep the
    S3 bucket**: the new site's content is in `content/`. Only the old Rails images can go. Each deletion needs an explicit go-ahead.
 10. **Later, optional**: Cloudflare Web Analytics; move markers to `AdvancedMarkerElement` (needs a
     Map ID).
+
+Deploy settings in GitHub: variables `AWS_ROLE_ARN` and `PUBLIC_GOOGLE_MAPS_API_KEY`, and the secret
+`CONTENT_ARTIFACT_KEY`. The secret is a random value that encrypts the content while it passes between
+jobs; to rotate it, set any new random value.
 
 ## Background
 

@@ -117,7 +117,13 @@ function focusListItem(items: HTMLLIElement[], index: number): void {
   // Restart the highlight animation if the same item is clicked again.
   void item.offsetWidth;
   item.classList.add('focus');
-  item.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+  // Scroll only the list: scrollIntoView would move the whole page too.
+  const panel = document.getElementById('places-panel');
+  if (panel) {
+    const offset = item.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    const centred = panel.scrollTop + offset - (panel.clientHeight - item.offsetHeight) / 2;
+    panel.scrollTo({ top: centred, behavior: 'smooth' });
+  }
   window.setTimeout(() => item.classList.remove('focus'), HIGHLIGHT_MS);
 }
 

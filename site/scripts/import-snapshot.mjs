@@ -7,7 +7,8 @@
 //
 // The snapshot folder is the one saved from the live site, with data/books.json,
 // data/maps/<id>.json and images/.
-import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { rmSync } from 'node:fs';
+import { copyFile, mkdir, readdir, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const [snapshotArg, outArg = '.local-content'] = process.argv.slice(2);
@@ -17,7 +18,10 @@ if (!snapshotArg) {
 }
 
 const snapshot = path.resolve(snapshotArg);
-const out = path.resolve(outArg);
+const target = path.resolve(outArg);
+// Build the import next to the target and swap it in at the end, so a failed
+// import leaves the previous one alone.
+const out = `${target}.importing-${process.pid}`;
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
 
 function coverName(kind, id, source) {
@@ -30,10 +34,33 @@ function toNumber(value, label) {
   return n;
 }
 
+function contains(parent, child) {
+  const relative = path.relative(parent, child);
+  return relative === '' || (relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative));
+}
+
+// The target gets replaced, so only accept a new or empty folder, or an earlier import.
+async function checkTarget() {
+  const source = await realpath(snapshot);
+  const existing = await realpath(target).catch(() => null);
+  for (const folder of existing ? [target, existing] : [target]) {
+    if (contains(folder, source) || contains(source, folder)) {
+      throw new Error(`The output folder overlaps the snapshot: ${target}`);
+    }
+  }
+  if (!existing) return;
+  const entries = (await readdir(target)).filter((name) => name !== '.DS_Store');
+  const isImport = entries.includes('books.json') && entries.every((name) => ['books.json', 'maps', 'covers'].includes(name));
+  if (entries.length > 0 && !isImport) {
+    throw new Error(`${target} has other files in it, so it won't be replaced`);
+  }
+}
+
 const oldBooks = await readJson(path.join(snapshot, 'data', 'books.json'));
 const mapFiles = (await readdir(path.join(snapshot, 'data', 'maps'))).filter((f) => f.endsWith('.json'));
 
-await rm(out, { recursive: true, force: true });
+await checkTarget();
+process.on('exit', () => rmSync(out, { recursive: true, force: true }));
 await mkdir(path.join(out, 'maps'), { recursive: true });
 await mkdir(path.join(out, 'covers'), { recursive: true });
 
@@ -74,6 +101,17 @@ for (const file of mapFiles) {
   await writeFile(path.join(out, 'maps', `${old.id}.json`), JSON.stringify(entry, null, 2) + '\n');
 }
 
+const previous = `${target}.previous-${process.pid}`;
+const hadPrevious = await rename(target, previous).then(
+  () => true,
+  (error) => {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  },
+);
+await rename(out, target);
+if (hadPrevious) await rm(previous, { recursive: true });
+
 console.log(
-  `Imported ${books.length} books, ${mapFiles.length} maps, ${pinCount} pins and ${imageCount} cover images into ${path.relative(process.cwd(), out) || '.'}`,
+  `Imported ${books.length} books, ${mapFiles.length} maps, ${pinCount} pins and ${imageCount} cover images into ${path.relative(process.cwd(), target) || '.'}`,
 );

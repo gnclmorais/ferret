@@ -35,6 +35,10 @@ const byNumericId = (a: { id: string }, b: { id: string }) => Number(a.id) - Num
 export async function loadContent() {
   const books = (await getCollection('books')).sort(byNumericId);
   const maps = (await getCollection('maps')).sort(byNumericId);
+  // Astro only logs an error when books.json is invalid, which would publish an empty site.
+  if (books.length === 0 || maps.length === 0) {
+    throw new Error('No books or maps loaded. Check that books.json is valid JSON and that the maps folder has files.');
+  }
   const mapById = new Map(maps.map((m) => [m.id, m]));
   const bookByMapId = new Map<string, Book>();
 
