@@ -14,8 +14,23 @@ Run these from `site/`, with Node 24 (see `.node-version`).
 | `npm run dev` | Start a local dev server with the test data |
 | `npm run build` | Build to `dist/` with the test data |
 | `npm run check` | Type-check the project |
+| `npm test` | Build with the test data and run all the tests below |
 | `npm run fixtures` | Regenerate the test data in `fixtures/content/` |
 | `npm run dev:real` / `npm run build:real` | The same as `dev` / `build`, using a copy of the S3 `content/` folder in `.local-content/` |
+
+## Tests
+
+GitHub runs these on every pull request that changes the site, and before each deploy.
+
+| Command | What it checks |
+|---|---|
+| `npm run test:site` | The built site in `dist/`: every page, pin, cover and internal link. Build first |
+| `npm run test:content` | Mistakes in the content stop the build |
+| `npm run test:browser` | The map page in Chrome: markers, info cards, tag filters, "Reset zoom", "Where am I?" |
+| `npm run test:site:real` | The same as `test:site`, after `build:real`. The deploy runs it on the real content |
+
+The browser tests need Chrome installed. They use a fake Google Maps (`tests/browser/fake-google-maps.js`), so
+they need no key, but they won't notice a change on Google's side.
 
 ## Content
 

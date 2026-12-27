@@ -9,9 +9,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:site": "node --test tests/built-site.test.mjs",
+    "test:content": "node --test tests/bad-content.test.mjs",
+    "test:browser": "playwright test",
+    "test": "npm run build && npm run test:site && npm run test:content && npm run test:browser",
     "fixtures": "node scripts/make-fixtures.mjs",
     "dev:real": "CONTENT_DIR=.local-content astro dev",
     "build:real": "CONTENT_DIR=.local-content astro build",
+    "test:site:real": "CONTENT_DIR=.local-content node --test tests/built-site.test.mjs",
     "astro": "astro"
   },
   "dependencies": {
@@ -23,6 +28,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.1",
     "@types/google.maps": "3.67.0",
     "@types/node": "24.19.4",
     "sass": "1.108.2",
