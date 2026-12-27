@@ -1,0 +1,59 @@
+{
+  "name": "2. Sample map without a cover",
+  "description": "Made-up test data <with> “special” characters & ampersands",
+  "pins": [
+    {
+      "name": "Sample place 1",
+      "address": "10 Example Street, Test City",
+      "lat": 40.74971,
+      "lng": -73.959844,
+      "googlePlaceId": "fixture-ny-7-1",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 2",
+      "address": "11 Example Street, Test City",
+      "lat": 40.759681,
+      "lng": -73.99582,
+      "googlePlaceId": "fixture-ny-7-2",
+      "tags": [
+        "sample-tag-b"
+      ]
+    },
+    {
+      "name": "Sample place 3",
+      "address": "12 Example Street, Test City",
+      "lat": 40.742364,
+      "lng": -74.026445,
+      "googlePlaceId": "fixture-ny-7-3",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    },
+    {
+      "name": "Sample place 4",
+      "address": "13 Example Street, Test City",
+      "lat": 40.713679,
+      "lng": -74.023563,
+      "googlePlaceId": "fixture-ny-7-4",
+      "tags": [
+        "sample-tag-b"
+      ]
+    },
+    {
+      "name": "Sample place 5",
+      "address": "14 Example Street, Test City",
+      "lat": 40.7,
+      "lng": -73.989823,
+      "googlePlaceId": "fixture-ny-7-5",
+      "tags": [
+        "sample-tag-a",
+        "sample-tag-c"
+      ]
+    }
+  ]
+}

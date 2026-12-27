@@ -1,0 +1,120 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
+import { faCompressArrowsAlt, faMapMarkedAlt } from '@fortawesome/free-solid-svg-icons';
+import Icon from '../../components/Icon.astro';
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../lib/site';
+
+export const getStaticPaths = (async () => {
+  const { maps } = await loadContent();
+  return maps.map((map) => ({ params: { id: map.id }, props: { map } }));
+}) satisfies GetStaticPaths;
+
+const { map } = Astro.props;
+const { name, description, cover, pins } = map.data;
+
+let panelStyle: string | undefined;
+if (cover) {
+  const image = await getImage({ src: cover, width: 900, format: 'webp' });
+  panelStyle = [
+    `background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), url(${image.src})`,
+    'background-size: cover',
+    'background-position: center center',
+  ].join(';');
+}
+
+// Only what the map script needs, escaped so it's safe inside a <script> tag.
+const mapData = JSON.stringify(pins.map(({ name, address, lat, lng }) => ({ name, address, lat, lng }))).replace(
+  /</g,
+  '\\u003c',
+);
+---
+
+<Base title={name} fullscreen>
+  <section class="u-fullheight">
+    <div class="columns is-gapless u-fullheight">
+      <div class="column map__left-column is-one-third is-hidden-mobile">
+        <div class:list={['column__panel column__panel--stay', { 'has-background-primary': !cover }]} style={panelStyle}>
+          <div class="hero">
+            <div class="hero-body">
+              <h1 class="title has-text-white">{name}</h1>
+              {description && <h2 class="subtitle has-text-white">{description}</h2>}
+            </div>
+          </div>
+        </div>
+        <div class="column__panel--grow" id="places-panel">
+          <div class="list-wrapper">
+            <article class="message is-marginless" data-filter-message hidden>
+              <div class="message-body">
+                Filtered by <strong data-filter-name></strong>
+                <br />
+                <button type="button" class="is-button" data-clear-filter>Clear filter</button>
+              </div>
+            </article>
+            {
+              pins.length ? (
+                <ol class="content list places-list">
+                  {pins.map((pin, index) => (
+                    <li
+                      class:list={['media item', { even: index % 2 !== 0 }]}
+                      data-index={index + 1}
+                      data-tags={JSON.stringify(pin.tags)}
+                    >
+                      <div class="media-content media-content--max-width">
+                        <div class="content">
+                          <p>
+                            <span class="has-text-weight-bold">{pin.name}</span>
+                            <br />
+                            {pin.address}
+                          </p>
+                        </div>
+                        <div class="level">
+                          <div class="level-left level-left--wrap">
+                            {pin.tags.map((tag) => (
+                              <div class="level-item">
+                                <div class="tags has-addons">
+                                  <button type="button" class="tag is-light" data-tag={tag}>
+                                    {tag}
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <article class="message has-text-centered has-background-white">
+                  <p class="message-body">No places in the map yet</p>
+                </article>
+              )
+            }
+          </div>
+        </div>
+      </div>
+      <div class="column map__right-column is-two-thirds is-paddingless u-fullheight">
+        <div class="map-wrapper u-fullheight">
+          <div class="map-canvas" data-map-canvas></div>
+          <p class="map-message" data-map-message hidden></p>
+          <div class="notification is-warning map-toast" data-map-toast role="status" hidden></div>
+          <button type="button" class="button button--reset-zoom" title="Reset zoom" aria-label="Reset zoom" data-reset-zoom>
+            <span class="icon"><Icon icon={faCompressArrowsAlt} /></span>
+          </button>
+          <button type="button" class="button button--where-am-i" title="Where am I?" aria-label="Where am I?" data-where-am-i>
+            <span class="icon"><Icon icon={faMapMarkedAlt} /></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="map-data" set:html={mapData} />
+</Base>
+
+<script>
+  import { initMapPage } from '../../scripts/map-page';
+
+  initMapPage();
+</script>

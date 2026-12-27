@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+
+<Base title="Page not found">
+  <section class="hero is-primary">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">Page not found</h1>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <p class="p">This page doesn’t exist or has moved.</p>
+      <p class="p"><a href={url('/')}>See all the Binge Watching collection maps</a></p>
+    </div>
+  </section>
+</Base>

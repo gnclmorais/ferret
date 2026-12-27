@@ -1,0 +1,34 @@
+---
+import BookCard from '../components/BookCard.astro';
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/site';
+
+const { books } = await loadContent();
+---
+
+<Base>
+  <section class="hero is-primary">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">
+          Binge Watching{' '}
+          <span class="has-text-weight-light">collection maps</span>
+        </h1>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="columns is-multiline">
+        {
+          books.map((book) => (
+            <div class="column is-one-third">
+              <BookCard book={book} />
+            </div>
+          ))
+        }
+        {books.length === 0 && <div class="column">No books created yet</div>}
+      </div>
+    </div>
+  </section>
+</Base>

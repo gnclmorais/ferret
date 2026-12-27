@@ -1,0 +1,19 @@
+[
+  {
+    "id": "1",
+    "name": "Sample Book One",
+    "cover": "./covers/book-1.png",
+    "maps": [
+      "6",
+      "7"
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Sample Book Two",
+    "cover": "./covers/book-2.png",
+    "maps": [
+      "18"
+    ]
+  }
+]

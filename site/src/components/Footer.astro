@@ -1,0 +1,38 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import { SITE, url } from '../lib/site';
+---
+
+<div class="footer">
+  <footer>
+    <div class="container">
+      <div class="columns">
+        <div class="column is-one-third">
+          <div class="has-text-weight-bold">{SITE.name} project</div>
+          <ul>
+            <li>
+              by <a href="https://marionmiclet.com">Marion Miclet</a> and
+              <a href="https://twitter.com/gnclmorais">Gonçalo Morais</a>
+            </li>
+            <li><a href={url('/about')}>About</a></li>
+          </ul>
+        </div>
+        <div class="column is-one-third">
+          <div class="has-text-weight-bold">Contacts</div>
+          <ul>
+            <li><SocialLinks class="is-size-4" /></li>
+            <li><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></li>
+          </ul>
+        </div>
+        <div class="column">
+          <div class="has-text-weight-bold">Legal</div>
+          <ul>
+            <li><a href={url('/legal/privacy')}>Privacy</a></li>
+            <li><a href={url('/legal/terms')}>Terms</a></li>
+          </ul>
+        </div>
+        <div class="column"></div>
+      </div>
+    </div>
+  </footer>
+</div>

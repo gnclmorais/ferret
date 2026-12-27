@@ -1,0 +1,20 @@
+---
+import { url, type MapEntry } from '../lib/site';
+
+interface Props {
+  map: MapEntry;
+}
+
+const { map } = Astro.props;
+---
+
+<div class="card card--hover card--equal-height">
+  <a href={url(`/maps/${map.id}`)}>
+    <div class="card-content">
+      <div class="content">
+        <p class="title has-text-link card__title">{map.data.name}</p>
+        <p class="subtitle">{map.data.description}</p>
+      </div>
+    </div>
+  </a>
+</div>

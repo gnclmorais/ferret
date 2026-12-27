@@ -1,0 +1,34 @@
+---
+import MapCard from '../../components/MapCard.astro';
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../lib/site';
+
+const { books, maps, mapsOfBook } = await loadContent();
+// Same order as the old site: each book's maps in turn, then any others.
+const inBooks = books.flatMap(mapsOfBook);
+const ordered = [...inBooks, ...maps.filter((m) => !inBooks.includes(m))];
+---
+
+<Base title="Maps">
+  <section class="hero is-primary">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">Available maps</h1>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="columns is-multiline">
+        {
+          ordered.map((map) => (
+            <div class="column is-half">
+              <MapCard map={map} />
+            </div>
+          ))
+        }
+        {ordered.length === 0 && <div class="column">No maps available yet</div>}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+// Renders a Font Awesome 5 icon as inline SVG at build time, so pages need no
+// icon JavaScript. Matches the markup fontawesome-svg-core used to generate.
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+
+interface Props {
+  icon: IconDefinition;
+  class?: string;
+}
+
+const { icon, class: extra } = Astro.props;
+const [width, height, , , path] = icon.icon;
+const widthClass = `fa-w-${Math.ceil((width / height) * 16)}`;
+const paths = Array.isArray(path) ? path : [path];
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  role="img"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${width} ${height}`}
+  class:list={['svg-inline--fa', `fa-${icon.iconName}`, widthClass, extra]}
+>
+  {paths.map((d) => <path fill="currentColor" d={d} />)}
+</svg>
