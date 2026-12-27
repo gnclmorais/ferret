@@ -7,8 +7,9 @@ Last updated: 2026-12-27. This note is for picking the work up again later.
 Replace the Rails app on Fly with a **read-only static site**, released through GitHub and published
 on **GitHub Pages**.
 
-**Status: live since 2026-12-27** at https://maps.marionmiclet.com. The Rails app is still running on
-Fly as a fallback, but no longer gets the site's traffic. What's left is under "Next steps".
+**Status: live since 2026-12-27** at https://maps.marionmiclet.com. The Rails code is no
+longer on `master`; it's kept under the `rails-final` tag. The old app is stopped on Fly, not deleted,
+so it can still be a fallback. What's left is under "Next steps".
 
 Decisions already made:
 
@@ -106,10 +107,9 @@ Changes to `site/` on `master` are published automatically.
 1. **Google Maps key**: remove `localhost` from its allowed websites. Use a separate key for local work.
 2. **Optional: private database backup** from `mapped-out-tv-db`, kept *out of the repo* (it has
    personal data), only to check for unpublished maps. Do this before deleting anything on Fly.
-3. **Retire Rails and Fly** (only after the new site has been live for a few weeks): tag `rails-final`,
-   remove the Rails code, then delete the Fly apps `mapped-out-tv` and `mapped-out-tv-db`. **Keep the
-   S3 bucket**: the new site's content is in `content/`. Only the old Rails images can go. Each deletion
-   needs an explicit go-ahead.
+3. **Delete the Fly apps** `mapped-out-tv` and `mapped-out-tv-db` (only after the new site has been live
+   for a few weeks). **Keep the S3 bucket**: the new site's content is in `content/`. Only the old Rails
+   images can go. Each deletion needs an explicit go-ahead.
 4. **Later, optional**: Cloudflare Web Analytics; move markers to `AdvancedMarkerElement` (needs a
    Map ID).
 
@@ -123,9 +123,9 @@ Changes to `site/` on `master` are published automatically.
 - If a certificate gets stuck, remove the custom domain in the Pages settings and add it back. That
   fixed it at launch: the domain had been set before the DNS pointed to GitHub, and no certificate had
   been requested an hour later.
-- Rollback while Fly is still running: replace the CNAME with DNS-only A `66.241.124.94` and AAAA
-  `2a09:8280:1::6:d242`. Browsers may insist on HTTPS (the old site sent two-year HSTS), so check that
-  Fly's certificate is still valid first.
+- Rollback while the Fly apps still exist: start the database, then the app. Then replace the CNAME
+  with DNS-only A `66.241.124.94` and AAAA `2a09:8280:1::6:d242`. Browsers may insist on HTTPS (the
+  old site sent two-year HSTS), so check that Fly's certificate is still valid first.
 
 Deploy settings in GitHub: variables `AWS_ROLE_ARN` and `PUBLIC_GOOGLE_MAPS_API_KEY`, and the secret
 `CONTENT_ARTIFACT_KEY`. The secret is a random value that encrypts the content while it passes between
