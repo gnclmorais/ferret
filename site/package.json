@@ -28,5 +28,11 @@
     "sass": "1.108.2",
     "typescript": "6.0.3"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  }
 }

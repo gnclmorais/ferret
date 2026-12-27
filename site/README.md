@@ -35,3 +35,9 @@ Set these as environment variables, or in a `.env` file for local development.
 | `CONTENT_DIR` | `fixtures/content` | Which content to build |
 | `SITE_URL` | `https://maps.marionmiclet.com` | Used for canonical URLs, social metadata and the sitemap |
 | `BASE_PATH` | `/` | Set to `/ferret` when serving from `gnclmorais.github.io/ferret/` |
+
+## Package overrides
+
+`package.json` forces patched versions of `css-select` and `css-what`, which Astro installs through `svgo`.
+Remove the `overrides` block once `svgo` itself uses `css-select` 7 and `css-what` 8.1 or later. Don't run
+`npm audit fix --force`: without the overrides, it would downgrade Astro.
