@@ -96,8 +96,8 @@ Small changes from the live site: "Privacy Police" → "Privacy Policy"; no sign
 3. **Merge**, which publishes the preview at `gnclmorais.github.io/ferret`. Check it there.
 4. **Changing content later**: upload to `content/` in S3, then run the "Static site" workflow by hand.
 5. **After launch**: remove `localhost` from the Google Maps key's allowed websites.
-6. **Content tidy-up**: review the privacy text (no accounts or analytics any more), replace the dead
-   TinyLetter link, decide on the Twitter links.
+6. **Content tidy-up** (done): the newsletter link is gone (TinyLetter shut down) and the About page says
+   the books are out. The privacy policy and Twitter links stay as they are.
 7. **Optional: private database backup** from `mapped-out-tv-db`, kept *out of the repo* (it has
    personal data), only to check for unpublished maps.
 8. **Switch the domain**, in this order (the live site sends two-year HSTS, so expect a short outage
